@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Маркетинговая стратегия · SaaS для селлеров WB + Ozon</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg-soft:#11182e;
+    --card:#ffffff;
+    --ink:#1a2236;
+    --ink-soft:#4a5570;
+    --muted:#727f9c;
+    --line:#e6e9f2;
+    --brand:#4f46e5;
+    --brand-2:#7c3aed;
+    --accent:#10b981;
+    --warn:#f59e0b;
+    --danger:#ef4444;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    color:var(--ink);
+    background:#f4f6fb;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(124,58,237,.45),transparent 60%),
+               radial-gradient(900px 500px at 0% 0%,rgba(79,70,229,.4),transparent 55%),
+               linear-gradient(160deg,#0b1020,#141d3b);
+    color:#fff;
+    padding:72px 24px 88px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:42px 42px;mask-image:radial-gradient(70% 80% at 50% 0%,#000,transparent);
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto;position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    color:#c7d0ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(30px,5vw,52px);line-height:1.08;margin:0 0 18px;
+    font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#fff,#c9d2ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:#aeb8e0;max-width:760px;margin:0 0 28px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{font-size:13px;font-weight:600;color:#dfe4ff;background:rgba(255,255,255,.07);
+        border:1px solid rgba(255,255,255,.14);padding:7px 13px;border-radius:999px}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:var(--maxw);margin:-48px auto 80px;padding:0 24px;position:relative;z-index:2}
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
+  nav.toc{
+    position:sticky;top:24px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);font-size:14px;
+  }
+  nav.toc h4{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+  nav.toc li{counter-increment:toc;margin:2px 0}
+  nav.toc a{display:flex;gap:8px;color:var(--ink-soft);padding:6px 8px;border-radius:8px;font-weight:500}
+  nav.toc a::before{content:counter(toc);color:var(--brand);font-weight:700;min-width:16px}
+  nav.toc a:hover{background:#f1f2fb;text-decoration:none;color:var(--ink)}
+
+  main{min-width:0}
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;margin-bottom:24px;box-shadow:var(--shadow);scroll-margin-top:20px;
+  }
+  section.card>h2{
+    font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px;
+  }
+  .sec-num{
+    font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    align-self:center;
+  }
+  .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+  h3{font-size:17px;margin:26px 0 10px;font-weight:700}
+  p{margin:0 0 14px}
+  ul{margin:0 0 14px;padding-left:22px}
+  li{margin:6px 0}
+  strong{color:var(--ink)}
+
+  /* ---------- STAT CARDS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:8px 0 6px}
+  .stat{background:linear-gradient(180deg,#f7f8ff,#eef0fb);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--brand)}
+  .stat .l{font-size:13px;color:var(--ink-soft);margin-top:2px}
+
+  /* ---------- TABLES ---------- */
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 8px;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+  .tbl th{background:#f3f4fb;text-align:left;font-weight:700;color:var(--ink);padding:12px 14px;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  .tbl td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+  .tbl tr:hover td,.tbl tbody tr:hover td{background:#fafbff}
+  .tbl td strong{color:var(--ink)}
+  .scroller{overflow-x:auto}
+
+  .bar{height:8px;border-radius:999px;background:#eceefb;overflow:hidden;min-width:80px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+  /* ---------- SEGMENT CARDS ---------- */
+  .segs{display:grid;gap:14px}
+  .seg{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;position:relative}
+  .seg.anchor{border-color:#c7c2ff;background:linear-gradient(180deg,#f8f7ff,#fff);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+  .seg-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .seg-tag{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:3px 9px;letter-spacing:.02em}
+  .seg.anchor .seg-tag{background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+  .seg-title{font-weight:700;font-size:16px}
+  .seg-vol{margin-left:auto;font-size:13px;font-weight:700;color:var(--brand);background:#eef0fb;padding:4px 10px;border-radius:999px}
+  .seg p{margin:4px 0;font-size:14.5px;color:var(--ink-soft)}
+  .star{color:var(--warn)}
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{border-left:4px solid var(--brand);background:#f5f5ff;border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0;font-size:14.5px}
+  .callout.ok{border-color:var(--accent);background:#f0fdf8}
+  .callout.warn{border-color:var(--warn);background:#fffaf0}
+  .callout.rec{border-color:var(--brand-2);background:#faf5ff}
+  .callout b{display:block;margin-bottom:3px}
+
+  /* ---------- FLOW / STAGES ---------- */
+  .prio{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px;font-weight:600}
+  .prio .step{background:#eef0fb;border:1px solid #dfe2f7;color:var(--ink);padding:7px 12px;border-radius:10px;font-size:13.5px}
+  .prio .step.first{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+  .prio .arr{color:var(--muted)}
+
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stage .col{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .stage .col.s1{border-top:4px solid var(--brand)}
+  .stage .col.s2{border-top:4px solid var(--accent)}
+  .stage h3{margin-top:0}
+  .ab{display:grid;gap:8px;margin:10px 0}
+  .ab .opt{background:#f7f8ff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+  .ab .opt b{color:var(--brand)}
+  .crit{list-style:none;padding:0;margin:0}
+  .crit li{padding-left:26px;position:relative}
+  .crit li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+  footer{max-width:var(--maxw);margin:0 auto;padding:30px 24px 60px;color:var(--muted);font-size:13.5px}
+  footer .src{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+  .divider{height:1px;background:var(--line);margin:26px 0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .layout{grid-template-columns:1fr}
+    nav.toc{display:none}
+    .stage{grid-template-columns:1fr}
+    section.card{padding:24px}
+  }
+  @media print{
+    body{background:#fff}
+    .hero{background:#0b1020 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav.toc{display:none}
+    .layout{grid-template-columns:1fr}
+    section.card{box-shadow:none;break-inside:avoid;border:1px solid #ddd}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">● Маркетинговая стратегия · 2026</span>
+    <h1>SaaS финансовых решений<br>для селлеров Wildberries + Ozon</h1>
+    <p class="lead">Сегментация ЦА с оценкой объёма, каналы поиска по экосистемам, трипваеры и офферы под каждый сегмент. Два этапа: высококонверсионный MVP и Scaling — плюс карта «куда поворачивать продукт».</p>
+    <div class="hero-meta">
+      <span class="pill">📊 5 сегментов + канал-рычаг</span>
+      <span class="pill">🎯 Якорь: мид-селлеры 500к–5млн ₽</span>
+      <span class="pill">🧪 Concierge-MVP</span>
+      <span class="pill">📍 WB + Ozon</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+  <nav class="toc">
+    <h4>Содержание</h4>
+    <ol>
+      <li><a href="#context">Контекст и рынок</a></li>
+      <li><a href="#segments">Сегментация ЦА</a></li>
+      <li><a href="#prio">Приоритизация</a></li>
+      <li><a href="#channels">Каналы поиска</a></li>
+      <li><a href="#edu">Механика обучения</a></li>
+      <li><a href="#tripwire">Трипваеры</a></li>
+      <li><a href="#offers">Офферы</a></li>
+      <li><a href="#mvp">Этап 1 — MVP</a></li>
+      <li><a href="#scaling">Этап 2 — Scaling</a></li>
+      <li><a href="#pivot">Карта поворота</a></li>
+      <li><a href="#verify">Как валидируем</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- 1 -->
+    <section class="card" id="context">
+      <h2><span class="sec-num">1</span> Контекст и рыночная рамка</h2>
+      <p class="sub">Продукт на стадии идеи/прототипа. Бюджет — небольшой, на тесты гипотез.</p>
+      <p>SaaS помогает селлерам <strong>быстро принимать финансовые решения на данных</strong>: дозакупать товар или нет, управлять потоками с учётом налогов и сборов, не допускать кассовых разрывов. Цель стратегии — разбить ЦА на суб-сегменты с оценкой объёма, дать каждому боль/канал/трипваер/оффер, приоритизировать старт и развести всё на MVP и Scaling.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="n">≈1,26М</div><div class="l">зарегистрированных продавцов</div></div>
+        <div class="stat"><div class="n">−24,5%</div><div class="l">реально торгующих за год</div></div>
+        <div class="stat"><div class="n">до 60%</div><div class="l">комиссии в отдельных нишах</div></div>
+        <div class="stat"><div class="n">×2</div><div class="l">рост сегмента 1–3 млн ₽ (5%→11%)</div></div>
+      </div>
+
+      <h3>На чём строим</h3>
+      <ul>
+        <li>Рынок консолидируется → боль <strong>«выжить и не слить деньги»</strong> сейчас острее боли «масштабироваться».</li>
+        <li>Драйверы боли 2025–26: рост комиссий, кассовые разрывы из-за блокировок/штрафов/заморозки выплат, налоговое давление.</li>
+        <li>Конкуренты в фин-нише: ПланФакт (60k+ юзеров, 1,5–7к ₽/мес), MPfact, MP Finance, Финансист. Товарная аналитика (MPSTATS, Moneyplace) перегрета — <strong>туда не идём</strong>.</li>
+      </ul>
+      <div class="callout"><b>Отстройка</b>Не «отчёты постфактум», а <strong>решения и предупреждения</strong>: «дозакупать / нет», «кассовый разрыв через 12 дней», «отложи на налог N ₽».</div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="segments">
+      <h2><span class="sec-num">2</span> Сегментация ЦА</h2>
+      <p class="sub">Сегментируем по обороту — он определяет и характер боли, и платёжеспособность, и достижимый канал.</p>
+
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Оборот / мес</th><th>Доля рынка</th><th></th><th>Платёжеспособность</th><th>Острота фин-боли</th></tr></thead>
+        <tbody>
+          <tr><td>до 100к ₽</td><td><strong>55,3%</strong></td><td><div class="bar"><i style="width:100%"></i></div></td><td>почти нулевая</td><td>низкая</td></tr>
+          <tr><td>100–500к ₽</td><td><strong>24,4%</strong></td><td><div class="bar"><i style="width:44%"></i></div></td><td>низкая</td><td>средняя</td></tr>
+          <tr><td>500к–1млн ₽</td><td><strong>7,2%</strong></td><td><div class="bar"><i style="width:13%"></i></div></td><td>средняя</td><td>высокая</td></tr>
+          <tr><td>1–5млн ₽</td><td><strong>9,2%</strong></td><td><div class="bar"><i style="width:17%"></i></div></td><td>хорошая</td><td>высокая</td></tr>
+          <tr><td>5–15млн ₽</td><td><strong>2,3%</strong></td><td><div class="bar"><i style="width:4%"></i></div></td><td>высокая</td><td>высокая</td></tr>
+          <tr><td>&gt;15млн ₽</td><td><strong>1,5%</strong></td><td><div class="bar"><i style="width:3%"></i></div></td><td>очень высокая</td><td>высокая</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="segs" style="margin-top:18px">
+        <div class="seg anchor">
+          <div class="seg-head"><span class="seg-tag">S1 · ЯКОРЬ <span class="star">★</span></span><span class="seg-title">«Золотая середина» — растущие мид-селлеры</span><span class="seg-vol">500к–5млн ₽ · ~16,4%</span></div>
+          <p><strong>Главная боль:</strong> кассовый разрыв при дозакупке. Деньги в обороте/товаре/заморожены на выплатах; «закупить ещё партию» решается на ощущениях → затоварка и заморозка кэша либо out-of-stock и потеря позиций. Не видят реальную маржу после комиссий/штрафов/налога.</p>
+          <p><strong>Почему якорь:</strong> острая боль × реальная платёжеспособность × достаточный объём × достижимы контентом без дорогого сейлза.</p>
+        </div>
+        <div class="seg">
+          <div class="seg-head"><span class="seg-tag">S2</span><span class="seg-title">Малые / новички, вышедшие в плюс</span><span class="seg-vol">100–500к ₽ · 24,4%</span></div>
+          <p><strong>Боль:</strong> «кручусь, а зарабатываю ли — непонятно; боюсь дозакупить не то и заморозить последние деньги». Низкий чек, высокий churn.</p>
+          <p><strong>Роль:</strong> объёмный self-serve / freemium. Не для старта, но топливо для масштаба.</p>
+        </div>
+        <div class="seg">
+          <div class="seg-head"><span class="seg-tag">S3</span><span class="seg-title">Микро</span><span class="seg-vol">до 100к ₽ · 55,3%</span></div>
+          <p><strong>Боль:</strong> «бизнес это или хобби в минус». Платить нечем, многие уйдут с рынка.</p>
+          <p><strong>Роль:</strong> только лид-магниты и виральность (бесплатные калькуляторы), не платный таргет.</p>
+        </div>
+        <div class="seg">
+          <div class="seg-head"><span class="seg-tag">S4</span><span class="seg-title">Крупные селлеры</span><span class="seg-vol">5–15млн ₽ · 2,3%</span></div>
+          <p><strong>Боль:</strong> управление потоками на объёме, налоговая оптимизация (УСН-лимиты, НДС, риски дробления), мультиаккаунт/мультиплощадка, разрывы на больших партиях.</p>
+          <p><strong>Роль:</strong> высокочековый сегмент для Scaling через демо + сопровождение.</p>
+        </div>
+        <div class="seg">
+          <div class="seg-head"><span class="seg-tag">S5</span><span class="seg-title">Топ-селлеры и бренды</span><span class="seg-vol">&gt;15млн ₽ · 1,5%</span></div>
+          <p><strong>Боль:</strong> казначейство, прогноз потоков, оптимизация налогов и структуры, интеграции с 1С/учётом.</p>
+          <p><strong>Роль:</strong> энтерпрайз/custom, длинный цикл. Поздний Scaling.</p>
+        </div>
+        <div class="seg">
+          <div class="seg-head"><span class="seg-tag">M · РЫЧАГ</span><span class="seg-title">Агентства, управляющие компании, бухгалтеры МП</span><span class="seg-vol">B2B2C</span></div>
+          <p><strong>Роль:</strong> не конечный сегмент, а рычаг — ведут десятки селлеров. Партнёрка / white-label на Scaling резко снижает CAC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="prio">
+      <h2><span class="sec-num">3</span> Приоритизация старта</h2>
+      <div class="prio">
+        <span class="step first">S1 · якорь (MVP)</span><span class="arr">→</span>
+        <span class="step">S4 · высокий чек</span><span class="arr">→</span>
+        <span class="step">S2 · объём</span><span class="arr">→</span>
+        <span class="step">M · рычаг</span><span class="arr">→</span>
+        <span class="step">S5 · энтерпрайз</span>
+      </div>
+      <p style="margin-top:12px">S3 — всегда только верх воронки (лид-магниты).</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="channels">
+      <h2><span class="sec-num">4</span> Каналы поиска (гипотезы)</h2>
+      <p class="sub">Селлеры тусуются не только в МП-блогах. Вокруг — смежные экосистемы, каждая = точка контакта с уже отобранной платёжеспособной аудиторией.</p>
+
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Кластер</th><th>Где и как</th></tr></thead>
+        <tbody>
+          <tr><td><strong>К1 · МП-сообщества и блогеры</strong></td><td>TG-каналы/чаты селлеров, закрытые клубы, биржи рекламы; YouTube/Дзен/RUTUBE блогеры-практики; VK-сообщества + таргет; инфлюенс-наставники.</td></tr>
+          <tr><td><strong>К2 · Закупка / ВЭД / Китай</strong></td><td>Блогеры по карго, выкупу с 1688/Taobao/Alibaba, «белому импорту»; ВЭД-консультанты, таможенные брокеры, агенты по поставщикам. Аудитория ≈ импортирующие селлеры 1:1. <em>Угол: «закупка замораживает кэш на 1–3 мес — посчитай разрыв до оплаты партии».</em></td></tr>
+          <tr><td><strong>К3 · Логистика и фулфилмент</strong></td><td>Фулфилмент-центры (готовая база селлеров, кросс-промо, вкладыш в онбординг); блогеры по поставке на склады; 3PL и доставка (СДЭК, Бета ПРО, Яндекс.Доставка).</td></tr>
+          <tr><td><strong>К4 · Финансовые партнёры 🔥</strong></td><td>Банки и факторинг: Ozon Банк (факторинг до 500 млн), МодульБанк (овердрафт от 3 млн оборота), Точка. <strong>Кто берёт факторинг — ровно тот, у кого кассовые разрывы.</strong> Co-marketing win-win: банку лиды, нам — целевой селлер. Также бухгалтеры/налоговые консультанты (рефералка/white-label).</td></tr>
+          <tr><td><strong>К5 · Софт-экосистема</strong></td><td>Товарные аналитики (MPSTATS, Moneyplace) — партнёры, не конкуренты: интеграции, кросс-промо, маркеты приложений; сервисы автоматизации (SelSup), 1С-партнёры.</td></tr>
+          <tr><td><strong>К6 · Обучение и наставничество</strong></td><td>Школы/курсы и наставники — см. раздел 5 (вариант A как канал).</td></tr>
+          <tr><td><strong>К7 · Медиа и события</strong></td><td>Oborot.ru, vc.ru/marketplace, Sostav, Forbes — колонки под инфоповоды; ECOM Expo (июнь), Seller Expo, «Селлеры и маркетплейсы» — стенд/выступление/нетворк (особенно S4); PR.</td></tr>
+          <tr><td><strong>К8 · Performance / охват</strong></td><td>Яндекс.Директ на горячие запросы («юнит-экономика wildberries», «кассовый разрыв селлер», «когда дозакупать товар»); VK Ads, Telegram Ads; SEO + контент-движок.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Привязка кластеров к сегментам</h3>
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Сегмент</th><th>Приоритетные кластеры (ранжировано)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S1 мид ★</strong></td><td>К1 → <strong>К4 (фин-партнёры)</strong> → К2 (ВЭД/Китай) → К8 (Директ/VK) → К3 → К7</td></tr>
+          <tr><td><strong>S4 крупные</strong></td><td><strong>К7 (события/нетворк)</strong> → прямой outreach → К4 (факторинг) → M (агентства) → закрытые клубы</td></tr>
+          <tr><td><strong>S2 малые</strong></td><td>freemium как канал → К6-A (школы/наставники) → К8 (SEO/Директ) → рефералка</td></tr>
+          <tr><td><strong>S3 микро</strong></td><td>вирусный калькулятор → SEO → органика соцсетей</td></tr>
+          <tr><td><strong>M агентства</strong></td><td>прямой B2B-outreach → партнёрская/white-label программа → К7 (B2B-события)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="edu">
+      <h2><span class="sec-num">5</span> Образование: механика</h2>
+      <p class="sub">«Модуль или своя обучалка?» — три разных варианта, важно не путать.</p>
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Вариант</th><th>Что это</th><th>Роль</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A.</strong> Партнёрство со школами/наставниками</td><td>Они встраивают/рекомендуют наш инструмент, студенты — спец-условия, мы платим реф/rev-share. Сами <strong>не обучаем</strong>.</td><td>Канал</td></tr>
+          <tr><td><strong>B.</strong> Свой образовательный контент</td><td>Бесплатный вебинар/гайды «Финансы селлера: как не слить деньги» → прогрев в трипваер.</td><td>Маркетинг / лид-магнит</td></tr>
+          <tr><td><strong>C.</strong> Своя платная академия</td><td>Отдельный бизнес со своей экономикой и поддержкой.</td><td>Отдельный продукт</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout rec"><b>Рекомендация</b>
+        <strong>MVP:</strong> делаем <strong>B</strong> (1 вебинар + 2–3 гайда как лид-магнит) + тестируем <strong>A</strong> на 1–2 наставниках. <strong>C не строим</strong> — расфокус, оттянет ресурс от валидации ядра.<br>
+        <strong>Scaling:</strong> масштабируем <strong>A</strong> (сеть школ/наставников — дешёвый приток S2) и <strong>B</strong> (мини-академия как бренд-актив, SEO, виральность). <strong>C</strong> — только если обучение само окажется сильнейшим каналом (это уже смена бизнес-модели).
+      </div>
+      <p style="font-size:14px;color:var(--muted)">То есть «обучающие курсы» в каналах S2 = вариант A (встраиваемся в чужие школы), а свой контент = вариант B в роли лид-магнита.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="tripwire">
+      <h2><span class="sec-num">6</span> Трипваеры</h2>
+      <p class="sub">Низкобарьерный первый шаг → конверсия.</p>
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Сегмент</th><th>Трипваер</th><th>Логика</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S1</strong></td><td><strong>Бесплатный «финансовый чек-ап магазина»:</strong> подключи кабинет/загрузи отчёт → за 5 мин реальная маржа после комиссий/штрафов/налога + риск кассового разрыва + «можно ли дозакупать». На MVP — concierge (разбор руками). Альтернатива: платный мини-аудит за 990 ₽.</td><td>Мгновенный «ага-момент» на их данных = острый показ боли</td></tr>
+          <tr><td><strong>S4</strong></td><td>Бесплатный персональный аудит ДДС и налоговой нагрузки с экспертом + демо прогноза потоков</td><td>Высокий чек требует human-touch</td></tr>
+          <tr><td><strong>S2</strong></td><td>Бесплатный калькулятор «дойдёшь ли до точки безубыточности / реальная прибыль с единицы»</td><td>Самообслуживание, низкий барьер</td></tr>
+          <tr><td><strong>S3</strong></td><td>Публичный калькулятор юнит-экономики WB/Ozon (без регистрации → email за PDF-разбор)</td><td>Виральность + сбор базы</td></tr>
+          <tr><td><strong>M</strong></td><td>Бесплатный пилот white-label на 1 клиента агентства</td><td>Доказать ценность на их клиенте</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="offers">
+      <h2><span class="sec-num">7</span> Офферы</h2>
+      <p class="sub">Что конкретно продаём.</p>
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Сегмент</th><th>Оффер</th><th>Ориентир цены</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S1</strong></td><td>Подписка: авто-P&L + ДДС, <strong>алерты кассовых разрывов</strong>, <strong>рекомендация дозакупки</strong> (что/сколько/когда), налоговый календарь УСН с резервом под налог</td><td><strong>2 900–4 900 ₽/мес</strong></td></tr>
+          <tr><td><strong>S4</strong></td><td>Всё из S1 + мультиаккаунт/мультиплощадка, прогноз потоков, сценарии налоговой нагрузки, онбординг + выделенный менеджер</td><td><strong>15 000–50 000 ₽/мес</strong></td></tr>
+          <tr><td><strong>S2</strong></td><td>Урезанная подписка / freemium с апселлом на S1</td><td>990–1 900 ₽/мес или freemium</td></tr>
+          <tr><td><strong>S3</strong></td><td>Бесплатный калькулятор + апселл в S2</td><td>0</td></tr>
+          <tr><td><strong>M</strong></td><td>White-label / per-seat / revenue-share</td><td>договорная</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 8 + 9 -->
+    <section class="card" id="mvp">
+      <h2><span class="sec-num">8</span> Этапы: MVP → Scaling</h2>
+      <p class="sub">Сначала валидируем спрос и канал на одном сегменте — потом строим и масштабируем.</p>
+      <div class="stage">
+        <div class="col s1">
+          <h3>Этап 1 — высококонверсионный MVP</h3>
+          <p style="font-size:14px"><strong>Цель:</strong> подтвердить (а) острую боль S1, за решение которой платят; (б) конверсию трипваера; (в) канал с приемлемым CPL — <em>до</em> полной разработки.</p>
+          <p style="font-size:14px"><strong>Beachhead:</strong> только S1. Один сегмент, одно сообщение, один трипваер.</p>
+          <ul style="font-size:14px">
+            <li><strong>Лендинг</strong> под одну боль, один CTA — бесплатный фин-чек-ап.</li>
+            <li><strong>Трипваер = concierge:</strong> разбор кабинета руками (Excel-шаблон), без готового софта.</li>
+            <li><strong>2–3 канала на малом бюджете:</strong> К1 (TG + 1 блогер) + К8 (Директ) + 1 пилот с фин-партнёром К4.</li>
+            <li><strong>Тест готовности платить:</strong> предоплата / платный waitlist (LOI) — главный сигнал.</li>
+          </ul>
+          <div class="ab">
+            <div class="opt"><b>A:</b> «Не заморозь деньги в товаре — узнай, можно ли дозакупать»</div>
+            <div class="opt"><b>B:</b> «Кассовый разрыв через 2 недели? Узнай заранее»</div>
+            <div class="opt"><b>C:</b> «Сколько ты реально зарабатываешь после всех комиссий и налога»</div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:4px"><strong>Критерии прохождения</strong> (калибровать):</p>
+          <ul class="crit" style="font-size:13.5px">
+            <li>CPL в пределах юнит-экономики (LTV/CAC ≥ 3 при цене ~3–5к/мес)</li>
+            <li>Трипваер → демо/разговор ≥ 25%</li>
+            <li>В предоплату/платный waitlist ≥ 10–15% от прошедших чек-ап</li>
+            <li>≥ N интервью, где боль и готовность платить подтверждены словами</li>
+          </ul>
+        </div>
+        <div class="col s2" id="scaling">
+          <h3>Этап 2 — Scaling</h3>
+          <p style="font-size:14px">Запускать <strong>только</strong> после прохождения критериев Этапа 1.</p>
+          <ul style="font-size:14px">
+            <li><strong>Продуктизация concierge</strong> → автоматизируем подтверждённое ядро (API кабинетов, авто-P&L/ДДС, алерты, рекомендация дозакупки). Не «всё сразу».</li>
+            <li><strong>Масштаб выигравшего канала</strong> + контент-движок под инфоповоды, рефералка.</li>
+            <li><strong>S4</strong> через сейлз (демо + аудит + сопровождение) — поднимает ARPU.</li>
+            <li><strong>S2</strong> через freemium/self-serve как объёмный приток + апселл в S1.</li>
+            <li><strong>Партнёрка с M</strong> (агентства/бухгалтеры) — white-label/rev-share, низкий CAC, доступ к S4/S5 «оптом».</li>
+            <li><strong>S5/энтерпрайз</strong> — позже: интеграции 1С/учёт, казначейство, внедрения.</li>
+            <li><strong>Удержание:</strong> алерты и рекомендации как ежедневный «крючок» → снижение churn.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="card" id="pivot">
+      <h2><span class="sec-num">9</span> Карта «куда поворачивать продукт»</h2>
+      <p class="sub">Главная ценность MVP — понять, какая из болей S1 побеждает, и развернуть ядро туда.</p>
+      <div class="scroller">
+      <table class="tbl">
+        <thead><tr><th>Что подтвердилось как главная боль</th><th>Куда поворачиваем продукт</th></tr></thead>
+        <tbody>
+          <tr><td>«Кассовый разрыв» (сообщение B)</td><td>Ядро = <strong>прогноз и предупреждение кассовых разрывов</strong> (cash-flow forecasting)</td></tr>
+          <tr><td>«Дозакупать / нет» (сообщение A)</td><td>Ядро = <strong>replenishment-интеллект</strong> (что/сколько/когда закупать на данных продаж + потоков)</td></tr>
+          <tr><td>«Реальная маржа / налоги» (сообщение C)</td><td>Ядро = <strong>авто-учёт P&L + налоговый помощник</strong> <em>(осторожно: ближе к ПланФакт/бухсервисам — нужна явная отстройка)</em></td></tr>
+          <tr><td>Лучший канал — агентства (M), а не прямой</td><td>Разворот в <strong>B2B2C / white-label</strong>, прямой маркетинг вторичен</td></tr>
+          <tr><td>S1 не платит, но платит S4</td><td>Сдвиг вверх по чеку: фокус на крупных, sales-led, выше цена</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="card" id="verify">
+      <h2><span class="sec-num">10</span> Как валидируем</h2>
+      <p class="sub">Стратегия проверяется не кодом, а полевым экспериментом MVP.</p>
+      <ol>
+        <li>Поднять лендинг + трипваер-механику (можно на конструкторе), настроить аналитику: визит → заявка на чек-ап → проведён чек-ап → демо → предоплата/waitlist.</li>
+        <li>Запустить 2–3 канала с раздельными бюджетами и UTM → измерить CPL по каждому.</li>
+        <li>Прогнать A/B трёх сообщений → определить победившую боль.</li>
+        <li>Свести воронку по S1 и сверить с критериями прохождения.</li>
+        <li>Заполнить «карту поворота продукта» и принять решение: Этап 2 / смена боли / смена канала / смена сегмента.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<footer>
+  <div class="divider"></div>
+  <strong>Источники.</strong>
+  <div class="src">
+    <a href="https://vc.ru/marketplace/2799499-analitika-marketpleysov-top-20-servisov-dlya-wildberries-i-ozon">vc.ru · ТОП-20 сервисов</a>
+    <a href="https://planfact.io/solutions/mp">ПланФакт</a>
+    <a href="https://picktech.ru/product/planfakt/">цены ПланФакт</a>
+    <a href="https://mpfinance24.ru/">MP Finance</a>
+    <a href="https://mpfact.ru/">MPfact</a>
+    <a href="https://www.kommersant.ru/doc/7959310">Коммерсантъ · падение числа продавцов</a>
+    <a href="https://selsup.ru/blog/sellery-uhodyat-s-wildberries-i-ozon-chislo-prodavtsov-sokratilos-na-6-9/">SelSup · распределение по обороту</a>
+    <a href="https://expert.ru/ekonomika/platformennoe-bezobrazie/">Эксперт · боли селлеров</a>
+    <a href="https://www.forbes.ru/biznes/552459-protivostoanie-onlajn-cem-zapomnilsa-2025-god-marketplejsam-i-ih-prodavcam">Forbes</a>
+    <a href="https://finance.ozon.ru/business/factoring">Факторинг Ozon Банк</a>
+    <a href="https://uniseller.io/blog/finansovye-servisy-dlya-sellerov-marketpleysov/">Uniseller · фин-сервисы</a>
+    <a href="https://sellplus.ru/blog/klientam/kak-menyaetsya-finansirovanie-biznesa-na-marketpleysakh/">Sellplus · финансирование</a>
+    <a href="https://www.klerk.ru/user/2631551/674682/">Клерк · карго → белый импорт</a>
+    <a href="https://expo.oborot.ru/">ECOM Expo'26</a>
+    <a href="https://seller-expo.ru">Seller Expo</a>
+  </div>
+  <p style="margin-top:18px">Маркетинговая стратегия · SaaS для селлеров WB + Ozon · подготовлено в июне 2026.</p>
+</footer>
+
+</body>
+</html>
